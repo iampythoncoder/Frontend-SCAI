@@ -1,59 +1,49 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
   --background: #f0e9df;
   --foreground: #1e120b;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-serif: "Times New Roman", "Georgia", "Garamond", serif;
-  --font-mono: "SF Mono", "Menlo", "Monaco", monospace;
-
-  /* ─── Backgrounds (light → warm) ─── */
-  --color-page: #f0e9df;          /* linen — main background */
-  --color-cream: #faf7f2;         /* warm white — card surfaces */
-  --color-porcelain: #fdfcfa;     /* near-white — elevated surfaces */
-  --color-sand: #e8dfd3;          /* pale sand — inset/recessed */
-  --color-khaki: #ddd2c3;         /* ecru — deeper inset */
-
-  /* ─── Text hierarchy (dark → light, each distinct) ─── */
-  --color-espresso: #1e120b;      /* display headings */
-  --color-chocolate: #3a2519;     /* subheadings, strong text */
-  --color-tobacco: #5c4033;       /* body copy */
-  --color-cognac: #8b6f56;        /* secondary / descriptive text */
-  --color-dune: #ab9680;          /* tertiary — labels, captions */
-  --color-flax: #c4b49e;          /* muted — timestamps, hints */
-  --color-bisque: #d8cbba;        /* very muted — decorative text */
-
-  /* ─── Borders & rules (subtle → strong) ─── */
-  --color-rule: #ece5da;          /* faintest rule */
-  --color-border: #ddd2c3;       /* default border */
-  --color-edge: #c9bba8;          /* stronger border */
-  --color-camel: #b8a08a;         /* strong / selected border */
-
-  /* ─── Accent / interactive ─── */
-  --color-umber: #3a2519;         /* button bg, strong accent */
-  --color-walnut: #4d3322;        /* button hover */
-  --color-teak: #6b4c36;          /* links */
-
-  /* ─── Semantic (muted, tasteful) ─── */
-  --color-moss: #5d6b4c;          /* good / correct */
-  --color-patina: #8f7234;        /* caution / warning */
-  --color-claret: #7d3f33;        /* error / bad */
+@layer base {
+  body {
+    @apply bg-page text-espresso font-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 }
 
-* {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: "Times New Roman", Georgia, Garamond, serif;
-  line-height: 1.75;
+@layer components {
+  /* Custom color utilities */
+  .bg-page { background-color: #f0e9df; }
+  .bg-cream { background-color: #faf7f2; }
+  .bg-porcelain { background-color: #fdfcfa; }
+  .bg-sand { background-color: #e8dfd3; }
+  .bg-khaki { background-color: #ddd2c3; }
+  
+  .text-espresso { color: #1e120b; }
+  .text-chocolate { color: #3a2519; }
+  .text-tobacco { color: #5c4033; }
+  .text-cognac { color: #8b6f56; }
+  .text-dune { color: #ab9680; }
+  .text-flax { color: #c4b49e; }
+  .text-bisque { color: #d8cbba; }
+  
+  .border-rule { border-color: #ece5da; }
+  .border-border { border-color: #ddd2c3; }
+  .border-edge { border-color: #c9bba8; }
+  .border-camel { border-color: #b8a08a; }
+  .border-teak { border-color: #6b4c36; }
+  
+  .bg-umber { background-color: #3a2519; }
+  .bg-walnut { background-color: #4d3322; }
+  .text-teak { color: #6b4c36; }
+  
+  .text-moss { color: #5d6b4c; }
+  .text-patina { color: #8f7234; }
+  .text-claret { color: #7d3f33; }
 }
 
 ::selection {
@@ -67,3 +57,4 @@ body {
 ::-webkit-scrollbar-thumb:hover { background: #b8a08a; }
 
 audio { filter: sepia(0.2) saturate(0.8) brightness(1.02); }
+
